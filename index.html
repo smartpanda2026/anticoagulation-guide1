@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anticoagulation in CKD · NOACs & LMWH</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f5f9ff 0%, #e6f0fa 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .app-card {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 48px;
+      box-shadow: 0 20px 40px rgba(0,20,40,0.25), 0 6px 12px rgba(0,0,0,0.1);
+      padding: 28px 32px;
+      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 0 0 6px 0;
+      color: #0b2b4a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      color: #1f4b6e;
+      border-bottom: 2px solid rgba(21, 94, 150, 0.15);
+      padding-bottom: 14px;
+    }
+    .subhead span {
+      font-weight: 500;
+      background: #d7e5f5;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      color: #0a314b;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-top: 10px;
+    }
+    @media (max-width: 720px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .app-card {
+        padding: 20px;
+      }
+    }
+    .section {
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 20px 20px 24px;
+      box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 8px 18px rgba(0,20,40,0.08);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .section-title {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #103a5a;
+      margin-top: 0;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px dashed rgba(28, 78, 128, 0.2);
+      padding-bottom: 10px;
+    }
+    .section-title i {
+      font-style: normal;
+      font-size: 1.5rem;
+    }
+    .drug-group {
+      background: rgba(255,255,255,0.5);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-left: 6px solid #2b6f9e;
+      transition: 0.1s ease;
+    }
+    .drug-group.lmwh {
+      border-left-color: #3b8c5e;
+    }
+    .drug-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #0f2f48;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .drug-name small {
+      font-weight: 400;
+      font-size: 0.8rem;
+      background: #cbddee;
+      padding: 2px 12px;
+      border-radius: 30px;
+      color: #0f3b5a;
+    }
+    .dose-info {
+      font-size: 0.9rem;
+      margin: 8px 0 4px 0;
+      color: #1a4563;
+      background: rgba(255,255,255,0.3);
+      padding: 6px 10px;
+      border-radius: 14px;
+    }
+    .ckd-note {
+      font-size: 0.85rem;
+      background: #f0f7fe;
+      padding: 10px 12px;
+      border-radius: 16px;
+      margin: 8px 0 0 0;
+      color: #003153;
+      border: 1px solid rgba(40, 100, 170, 0.15);
+    }
+    .badge {
+      display: inline-block;
+      background: #1f5f8a;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 12px;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      margin-right: 6px;
+    }
+    .badge.green {
+      background: #2b7a4b;
+    }
+    .interactive-area {
+      background: #eef4fa;
+      border-radius: 24px;
+      padding: 18px 20px;
+      margin: 16px 0 8px;
+    }
+    .slider-group {
+      margin: 14px 0;
+    }
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      color: #0a314a;
+      font-size: 0.95rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 6px 0 0 0;
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type="range"]:focus {
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      background: #c0d4e8;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 30px;
+      background: #1b5f8f;
+      margin-top: -7px;
+      box-shadow: 0 2px 8px rgba(0,20,40,0.3);
+      cursor: pointer;
+      border: 2px solid white;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      background: #c0d4e8;
+      border-radius: 10px;
+    }
+    input[type="range"]::-moz-range-thumb {
+      height: 22px;
+      width: 22px;
+      border-radius: 30px;
+      background: #1b5f8f;
+      border: 2px solid white;
+      cursor: pointer;
+    }
+    .value-indicator {
+      background: #d4e2f2;
+      padding: 2px 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #003153;
+    }
+    .result-box {
+      background: white;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin: 16px 0 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid #dce9f5;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .result-row:last-child {
+      border-bottom: 0;
+    }
+    .highlight {
+      font-weight: 600;
+      color: #004d7c;
+    }
+    .pill {
+      background: #d3e4f5;
+      border-radius: 40px;
+      padding: 2px 14px;
+      font-size: 0.85rem;
+    }
+    .footnote {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: #2a577b;
+      text-align: center;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      padding-top: 14px;
+    }
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+    .btn-reset {
+      background: none;
+      border: 1px solid #acc6df;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-weight: 500;
+      color: #1a4f75;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-reset:hover {
+      background: #c3d9ef;
+      border-color: #7fa3c9;
+    }
+    .warning-note {
+      color: #b13b3b;
+      background: #ffefef;
+      border-radius: 40px;
+      padding: 0 12px;
+      font-weight: 500;
+    }
+    .ckd-stage-badge {
+      background: #1e4a6b;
+      color: white;
+      border-radius: 40px;
+      padding: 2px 16px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+<div class="app-card">
+  <h1>
+    <span>🩸 Anticoagulation & CKD</span>
+    <span style="font-size: 0.9rem; font-weight: 400; background: #d4e2f0; padding: 4px 16px; border-radius: 40px; color: #103653;">NOACs · LMWH</span>
+  </h1>
+  <div class="subhead">
+    <span>⚕️ Evidence-based dosing & risk adjustment</span>
+    <span>CrCl < 30 mL/min • special considerations</span>
+  </div>
+
+  <div class="grid-2col">
+    <!-- LEFT: DRUG CARDS + LMWH -->
+    <div class="section">
+      <div class="section-title"><i>💊</i> NOACs & LMWH overview</div>
+      
+      <!-- NOACs -->
+      <div class="drug-group">
+        <div class="drug-name">Apixaban <small>Eliquis</small></div>
+        <div class="dose-info">✔️ Standard: 5 mg BID (CrCl > 30)  •  <span class="badge">CKD G4–G5</span> 2.5 mg BID if ≥2 criteria (age≥80, weight≤60, Cr≥1.5)</div>
+        <div class="ckd-note"><span class="badge green">CrCl 15–29</span> Use 2.5 mg BID; avoid if CrCl < 15 or on dialysis (limited data).</div>
+      </div>
+      
+      <div class="drug-group">
+        <div class="drug-name">Rivaroxaban <small>Xarelto</small></div>
+        <div class="dose-info">✔️ AF: 20 mg daily (CrCl > 50)  •  15 mg daily if CrCl 30–49</div>
+        <div class="ckd-note"><span class="badge" style="background: #b13b3b;">⚠️ CrCl 15–29</span> Avoid; not recommended. Use alternative (apixaban / LMWH).</div>
+      </div>
+
+      <div class="drug-group">
+        <div class="drug-name">Edoxaban <small>Savaysa</small></div>
+        <div class="dose-info">✔️ AF: 60 mg daily (CrCl > 50)  •  30 mg daily if CrCl 30–50</div>
+        <div class="ckd-note"><span class="badge" style="background: #b13b3b;">⚠️ CrCl < 30</span> Not recommended (limited data).</div>
+      </div>
+
+      <div class="drug-group">
+        <div class="drug-name">Dabigatran <small>Pradaxa</small></div>
+        <div class="dose-info">✔️ AF: 150 mg BID (CrCl > 30) • 110 mg BID if CrCl 30–49 or age≥75</div>
+        <div class="ckd-note"><span class="badge" style="background: #b13b3b;">⚠️ CrCl < 30</span> Contraindicated (FDA).</div>
+      </div>
+
+      <!-- LMWH section -->
+      <div class="drug-group lmwh" style="margin-top: 12px;">
+        <div class="drug-name">LMWH <small>Enoxaparin · Dalteparin</small></div>
+        <div class="dose-info">✔️ Prophylactic & therapeutic dosing adjusted for renal function</div>
+        <div class="ckd-note"><span class="badge green">CrCl 30–50</span> Reduce dose or monitor anti-Xa. <br> <span class="badge" style="background: #b13b3b;">CrCl < 30</span> Use with caution; dose reduction, anti-Xa monitoring, prefer unfractionated heparin in some cases.</div>
+        <div style="margin-top: 8px; background: #e8f0f8; border-radius: 16px; padding: 8px 12px; font-size:0.9rem;">
+          <span style="font-weight:500;">📉 Enoxaparin (therapeutic) </span> 1 mg/kg SC BID (CrCl>30) • 0.5–0.75 mg/kg BID if CrCl 15–30 (monitor anti-Xa)
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: INTERACTIVE CKD SIMULATOR -->
+    <div class="section">
+      <div class="section-title"><i>🧪</i> CKD & dose adjustment</div>
+      <div class="interactive-area">
+        <div class="slider-group">
+          <label>
+            <span>eGFR / CrCl (mL/min)</span>
+            <span class="value-indicator" id="egfrDisplay">45</span>
+          </label>
+          <input type="range" id="egfrSlider" min="10" max="120" value="45" step="1">
+          <div style="display: flex; justify-content: space-between; font-size:0.7rem; color: #1e4e73; padding:0 4px;">
+            <span>10 (CKD G5)</span>
+            <span>60+</span>
+          </div>
+        </div>
+
+        <div class="result-box" id="resultBox">
+          <div class="result-row"><span>🔹 NOAC recommendation</span> <span class="highlight" id="noacRec">Apixaban 2.5mg BID</span></div>
+          <div class="result-row"><span>🔸 LMWH (Enoxaparin)</span> <span class="highlight" id="lmwhRec">0.5–0.75 mg/kg BID</span></div>
+          <div class="result-row"><span>⚖️ CKD stage</span> <span id="ckdStage" class="pill">G3b (30–44)</span></div>
+          <div class="result-row" style="border-bottom: none; margin-top:4px; background: #e6eff8; border-radius: 30px; padding: 6px 12px;">
+            <span style="font-weight:500;">⚠️ Key caution</span>
+            <span id="cautionText" style="font-weight:500; color:#9e3c3c;">Monitor renal function, bleeding risk</span>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+          <button class="btn-reset" id="resetButton">↺ Reset to CrCl 45</button>
+        </div>
+        <div style="margin-top: 6px; font-size:0.8rem; background: #dbe6f2; border-radius: 40px; padding: 4px 14px; color: #003d66; text-align: center;">
+          <span>⚡ anti‑Xa monitoring recommended for LMWH if CrCl < 30</span>
+        </div>
+      </div>
+      <!-- extra note -->
+      <div style="margin-top: 12px; background: #fafdff; border-radius: 18px; padding: 12px; font-size:0.85rem; border:1px solid #d3e3f0;">
+        <span style="font-weight:600;">📌 Clinical pearl:</span> In CKD, NOACs with greater renal clearance (dabigatran) are more affected. Apixaban and rivaroxaban have hepatic/renal elimination. LMWH accumulation risk increases when CrCl < 30.
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <span>Interactive reference — based on 2023 ACC/AHA/HRS, KDIGO, and manufacturer guidance.  Always individualize therapy.</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const egfrSlider = document.getElementById('egfrSlider');
+    const egfrDisplay = document.getElementById('egfrDisplay');
+    const noacRec = document.getElementById('noacRec');
+    const lmwhRec = document.getElementById('lmwhRec');
+    const ckdStage = document.getElementById('ckdStage');
+    const cautionText = document.getElementById('cautionText');
+
+    // Helper: update all fields based on eGFR
+    function updateUI(egfr) {
+      egfrDisplay.textContent = egfr;
+
+      // ---- CKD stage ----
+      let stage = '';
+      if (egfr >= 90) stage = 'G1 (≥90)';
+      else if (egfr >= 60) stage = 'G2 (60–89)';
+      else if (egfr >= 45) stage = 'G3a (45–59)';
+      else if (egfr >= 30) stage = 'G3b (30–44)';
+      else if (egfr >= 15) stage = 'G4 (15–29)';
+      else stage = 'G5 (<15)';
+      ckdStage.textContent = stage;
+
+      // ---- NOAC recommendation (focus on AF / VTE) ----
+      let noac = '';
+      let lmwh = '';
+      let caution = '';
+
+      if (egfr >= 60) {
+        noac = 'Apixaban 5mg BID / Rivaroxaban 20mg';
+        lmwh = 'Enoxaparin 1 mg/kg BID (standard)';
+        caution = 'Standard dosing; monitor renal function';
+      } 
+      else if (egfr >= 45) {
+        noac = 'Apixaban 5mg BID (preferred); Rivaroxaban 15mg daily';
+        lmwh = 'Enoxaparin 1 mg/kg BID (consider monitoring)';
+        caution = 'CrCl 45–59: dose adjustment for rivaroxaban';
+      } 
+      else if (egfr >= 30) {
+        noac = 'Apixaban 5mg BID (or 2.5mg if high risk); Rivaroxaban 15mg daily';
+        lmwh = 'Enoxaparin 1 mg/kg BID (caution)';
+        caution = 'CrCl 30–44: reduce rivaroxaban; monitor LMWH';
+      } 
+      else if (egfr >= 15) {
+        noac = 'Apixaban 2.5mg BID (preferred); avoid rivaroxaban/edoxaban/dabigatran';
+        lmwh = 'Enoxaparin 0.5–0.75 mg/kg BID (monitor anti-Xa)';
+        caution = 'CrCl 15–29: avoid rivaroxaban, dabigatran, edoxaban';
+      } 
+      else { // < 15
+        noac = 'Apixaban 2.5mg BID (limited data); avoid others';
+        lmwh = 'Enoxaparin 0.5–0.75 mg/kg BID, anti‑Xa guided (or UFH)';
+        caution = 'CrCl < 15: extreme caution; consider UFH / alternative';
+      }
+
+      // refine for specific values: extra nuance for apixaban 2.5mg criteria (age/weight/creat)
+      if (egfr >= 30 && egfr < 45) {
+        // additional nuance: if age≥80, weight≤60, Cr≥1.5 → 2.5mg BID
+        noac = 'Apixaban 5mg BID (or 2.5mg if age≥80, weight≤60, Cr≥1.5)';
+      }
+      if (egfr >= 15 && egfr < 30) {
+        noac = 'Apixaban 2.5mg BID (preferred) · avoid rivaroxaban/edoxaban/dabigatran';
+      }
+
+      // special message for LMWH
+      if (egfr < 30) {
+        lmwh = 'Enoxaparin 0.5–0.75 mg/kg BID · anti‑Xa monitoring strongly recommended';
+      } else if (egfr < 45) {
+        lmwh = 'Enoxaparin 1 mg/kg BID with monitoring; consider dose reduction';
+      }
+
+      // update DOM
+      noacRec.textContent = noac;
+      lmwhRec.textContent = lmwh;
+      cautionText.textContent = caution;
+
+      // extra style for severe CKD
+      if (egfr < 30) {
+        cautionText.style.color = '#b13b3b';
+        cautionText.style.fontWeight = '600';
+      } else {
+        cautionText.style.color = '#9e3c3c';
+        cautionText.style.fontWeight = '500';
+      }
+    }
+
+    // event listener
+    egfrSlider.addEventListener('input', function() {
+      const val = parseInt(this.value, 10);
+      updateUI(val);
+    });
+
+    // reset button
+    document.getElementById('resetButton').addEventListener('click', function() {
+      egfrSlider.value = 45;
+      updateUI(45);
+    });
+
+    // initial load with default 45
+    updateUI(45);
+  })();
+</script>
+</body>
+</html>
